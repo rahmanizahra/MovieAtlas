@@ -1,0 +1,10 @@
+{
+  "name": "CineScope",
+  "short_name": "CineScope",
+  "description": "Discover, search, and save your favorite movies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": []
+}
