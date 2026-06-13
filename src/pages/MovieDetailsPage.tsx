@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Calendar, Clock, Share2 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { movieApi } from '../api/movies';
 import { EmptyState } from '../components/EmptyState';
@@ -20,7 +20,8 @@ export default function MovieDetailsPage() {
   const { id } = useParams();
   const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
   const isFavorite = useFavoritesStore((state) => (id ? state.isFavorite(Number(id)) : false));
-  const favoriteIds = useFavoritesStore((state) => new Set(state.favorites.map((favorite) => favorite.id)));
+  const favorites = useFavoritesStore((state) => state.favorites);
+  const favoriteIds = useMemo(() => new Set(favorites.map((favorite) => favorite.id)), [favorites]);
   const addRecent = useRecentlyViewedStore((state) => state.addRecent);
   const query = useQuery({
     queryKey: ['movie', id],
